@@ -29,3 +29,10 @@ Notes:
 ## Theme update
 
 This version ships with dark mode enabled by default. A persistent theme toggle is available in the header across all pages. The selected mode is saved in `localStorage` and restored on navigation/reload.
+
+## Experience positioning update
+
+- Homepage and metadata now distinguish **8+ years of hands-on Unity/C# development** from **4+ years of professional production experience**.
+- Unity/gameplay positioning is now the primary recruiter signal, while C++ engine and systems work remains visible as supporting evidence.
+- Profile and contact pages now state the distinction explicitly to avoid implying that all eight years were professional employment.
+- The existing CV PDF was not rewritten in this website-only update.

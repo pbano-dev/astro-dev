@@ -1,18 +1,18 @@
 export const profile = {
   name: "Pablo Bano Benito",
   displayName: "Pablo Bañó Benito",
-  headline: "C# / C++ Software Engineer · Systems, Tools & Maintainable Runtime Software",
-  shortHeadline: "C# / C++ Software Engineer",
-  positioning: "Systems / Tools / Runtime Architecture",
+  headline: "Unity / C# Game Engineer · Gameplay, Systems & Tools",
+  shortHeadline: "Unity / C# Game Engineer",
+  positioning: "8+ Years Unity & C# · 4+ Years Professional Production",
   location: "Spain · EU work authorization",
   email: "pablo.bano.benito@gmail.com",
   cvUrl: "/assets/cv/Pablo_Bano_Benito_CV.pdf",
   intro:
-    "C# / C++ software engineer with 3+ years of full-time production experience building maintainable runtime systems, internal tools, debugging workflows and gameplay-facing software for a multiplayer physics-driven Unity title. My strongest work sits at the boundary between architecture and delivery: translating ambiguous requirements into modular systems, owning features through review and QA, investigating runtime behaviour, and keeping code understandable under production constraints.",
+    "Unity/C# game engineer with 8+ years of hands-on programming and Unity development, including 4+ years of professional production experience. My background spans published personal and team projects, formal game-programming education, custom C++ engine work, and production ownership on a multiplayer physics-driven Unity title. I turn ambiguous requirements into maintainable gameplay and runtime systems, then carry them through review, QA, profiling and production integration.",
   recruiterPitch:
-    "C# / C++ Software Engineer focused on systems, tooling, debugging and runtime architecture. Strongest evidence: professional Unity/C# production ownership on Human Fall Flat 2 and a private custom C++ engine case study showing architecture, resource management, editor tooling and Linux packaging.",
+    "Unity/C# game engineer with 8+ years of hands-on experience building games and interactive software, including 4+ years in professional production. Strongest evidence: Unity 6 gameplay and systems ownership on Human Fall Flat 2, published Unity projects, and a private custom C++ engine case study covering architecture, resource management, editor tooling and Linux packaging.",
   technicalPitch:
-    "I turn ambiguous runtime problems into modular, testable systems: C# production features with PR/QA ownership, profiling and milestone stabilization; C++ engine architecture with Scene/GameObject/Component/System structure, command-driven rendering, resource management, Dear ImGui editor tooling, Lua scripting, audio integration and Linux/AppImage hardening.",
+    "Across 8+ years with Unity and C#, I have built gameplay, tools and runtime systems in personal, academic, team and professional contexts. Professionally, I turn ambiguous runtime problems into modular, testable systems with PR/QA ownership, profiling and milestone stabilization; my C++ engine work adds Scene/GameObject/Component/System architecture, command-driven rendering, resource management, Dear ImGui tooling, Lua, audio and Linux/AppImage hardening.",
   focus: [
     "Production C# systems with feature ownership",
     "C++ engine architecture, resources and tooling",
@@ -20,16 +20,16 @@ export const profile = {
     "Verification through tests, QA flows, PRs and test scenes",
   ],
   roleTargets: [
-    "C# / C++ Software Engineer",
-    "Tools Engineer",
-    "Systems Programmer",
-    "Unity Engineer / Game Tech Engineer",
+    "Senior Unity Engineer",
+    "Senior Gameplay Programmer",
+    "Game Engineer",
+    "Tools / Systems Programmer",
   ],
-  avoid: ["Crypto", "NFT roles", "Unity-only positioning", ".NET specialist claims without stronger evidence"],
+  avoid: ["Crypto", "NFT roles", ".NET specialist claims without stronger evidence"],
   stats: [
-    { value: "3+ yrs", label: "full-time production C# engineering" },
+    { value: "8+ yrs", label: "programming with C# and developing in Unity" },
+    { value: "4+ yrs", label: "professional game/software production experience" },
     { value: "100+", label: "bugs and runtime issues fixed across milestones" },
-    { value: "90%", label: "approx. tasks owned end-to-end before review/QA" },
   ],
   links: [
     { label: "Email", href: "mailto:pablo.bano.benito@gmail.com" },
@@ -102,7 +102,7 @@ export const evidenceBlocks = [
 export const recruiterSignals = [
   {
     title: "Best-fit roles",
-    items: ["C# / C++ Software Engineer", "Tools Engineer", "Systems Programmer", "Unity / Game Tech Engineer"],
+    items: ["Senior Unity Engineer", "Senior Gameplay Programmer", "Game Engineer", "Tools / Systems Programmer"],
   },
   {
     title: "Primary proof",
@@ -139,9 +139,9 @@ export const technicalSignals = [
 
 export const roleFits = [
   {
-    name: "C# / C++ Software Engineer",
-    use: "Generalist software engineering roles where C#, C++, debugging, ownership and maintainable systems matter.",
-    proof: "Human Fall Flat 2 + SufferEngine",
+    name: "Senior Unity / Gameplay Engineer",
+    use: "Unity-heavy roles where gameplay, systems, production ownership, debugging and performance matter.",
+    proof: "Human Fall Flat 2 + Magoon",
   },
   {
     name: "Tools & Systems Engineer",
@@ -149,9 +149,9 @@ export const roleFits = [
     proof: "SufferEngine + production internal tooling",
   },
   {
-    name: "Game Tech / Unity Engineer",
-    use: "Studios, simulation teams and Unity-heavy production roles.",
-    proof: "Human Fall Flat 2 + Magoon + Oona",
+    name: "Game Engineer",
+    use: "Generalist game-engineering roles combining gameplay, runtime systems, tools and maintainable architecture.",
+    proof: "Human Fall Flat 2 + SufferEngine + Oona",
   },
   {
     name: "C++ Systems / Engine Programmer",
