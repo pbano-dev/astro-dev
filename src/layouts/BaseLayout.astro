@@ -23,8 +23,11 @@ const home = url(lang),
   alt = lang === "en" ? "es" : "en",
   canonical = new URL(url(lang, path), Astro.site);
 const contact = "mailto:" + profile.email;
+const software = ["software", "projects/sections", "projects/gamefactory-core"].includes(path);
+const cv = software ? profile.softwareCV : profile.cv;
 const nav = [
   ["projects", t("Work", "Proyectos")],
+  ["software", "Software"],
   ["engineering-notes", t("AI & process", "IA y proceso")],
   ["about", t("About", "Perfil")],
 ];
@@ -53,6 +56,7 @@ const nav = [
         ))}
       </>
     )}
+    <meta property="og:locale" content={lang === "es" ? "es_ES" : "en_GB"} />
     <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -66,9 +70,19 @@ const nav = [
         "@type": "Person",
         name: profile.name,
         url: Astro.site?.href,
-        jobTitle: "Game Engineer",
+        jobTitle: "Game & Software Engineer",
         sameAs: [profile.linkedin, profile.github],
-        knowsAbout: ["Gameplay programming", "Unity", "C#", "C++", "Godot", "Game development tools"],
+        knowsAbout: [
+          "Gameplay programming",
+          "Unity",
+          "C#",
+          "C++",
+          "Godot",
+          "Developer tools",
+          "AI-assisted development",
+          "Android",
+          "Desktop applications",
+        ],
       })}
     />
   </head>
@@ -88,7 +102,7 @@ const nav = [
               {label}
             </a>
           ))}
-          <a class="mobileCV" href={profile.cv}>
+          <a class="mobileCV" href={cv} download>
             {t("Download CV", "Descargar CV")} <Icon name="download" />
           </a>
         </nav>
@@ -154,7 +168,7 @@ const nav = [
             <a href={profile.studio}>
               Paleblood Studio <Icon name="upRight" size={14} />
             </a>
-            <a href={profile.cv}>
+            <a href={cv} download>
               CV <Icon name="download" size={14} />
             </a>
           </div>

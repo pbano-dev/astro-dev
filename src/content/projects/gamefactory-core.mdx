@@ -1,0 +1,61 @@
+---
+title: GameFactory Core
+period: '2026'
+priority: 6
+group: software
+tech: [Godot, GDScript, Python]
+context:
+  en: Paleblood Studio · Internal tools
+  es: Paleblood Studio · Herramientas internas
+summary:
+  en: I separated input, audio, accounts and saved progress from game rules, then built checks for updates to those shared modules.
+  es: Separé la entrada, el audio, las cuentas y las partidas guardadas de las reglas del juego y preparé pruebas para actualizar esos módulos.
+cover:
+  src: /assets/projects/gamefactory-core/modules.webp
+  alt:
+    en: Illustration of independent modules connected to a shared core.
+    es: Ilustración de módulos independientes conectados a un núcleo común.
+links: []
+gallery: []
+story:
+  - heading:
+      en: Where the game rules belong
+      es: Dónde viven las reglas del juego
+    text:
+      en: >-
+        In Parry Shift, three last-second hits earn a shield. That rule belongs to the game.
+        Recording the inputs, playing a sound and saving progress are useful across projects.
+        I work on a private Godot library that lets a game choose just the modules it needs
+        and supply its own rules and data.
+      es: >-
+        En Parry Shift, tres aciertos al límite dan un escudo. Esa regla pertenece al juego.
+        Registrar pulsaciones, reproducir sonidos y guardar el progreso sirve para otros proyectos.
+        Trabajo en una biblioteca privada de Godot que permite a cada juego elegir los módulos
+        que necesita y aportar sus propias reglas y datos.
+  - heading:
+      en: An update should be a choice
+      es: Cada juego decide cuándo actualizar
+    text:
+      en: >-
+        Each game pins the exact library revision and a checksum of the module manifest.
+        I use Python checks to catch a mismatch before export. That means I can test changes
+        to a module without silently changing the next build of a game that depends on it.
+      es: >-
+        Cada juego fija la revisión de la biblioteca y una huella digital del manifiesto de módulos.
+        Uso comprobaciones en Python para detectar discrepancias antes de exportar. Así puedo probar
+        cambios en un módulo sin que se cuelen en la siguiente compilación de un juego que lo utiliza.
+  - heading:
+      en: What happens when two people share a device?
+      es: ¿Qué ocurre si dos personas comparten dispositivo?
+    text:
+      en: >-
+        I use a small Godot test application with isolated data and simulated account responses.
+        It lets me check whether an older save still loads and whether switching accounts keeps
+        each player’s progress separate. I test the packaged build on Android for the parts that
+        depend on the device.
+      es: >-
+        Uso una pequeña aplicación de prueba en Godot con datos aislados y respuestas de cuenta
+        simuladas. Compruebo si una partida antigua sigue cargando y si cada jugador conserva
+        su propio progreso al cambiar de cuenta. Para lo que depende del dispositivo pruebo la
+        compilación en Android.
+---

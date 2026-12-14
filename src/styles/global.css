@@ -84,7 +84,8 @@ h1 {
 h2 {
   font-size: clamp(2.15rem, 4vw, 3.8rem);
 }
-h3 {
+h3,
+.cardtop h2 {
   font-size: clamp(1.45rem, 2.2vw, 2rem);
 }
 em {
@@ -346,6 +347,9 @@ html[lang="es"] .intro h1 {
 .frame video {
   cursor: pointer;
 }
+.still:focus-visible {
+  outline-offset: -4px;
+}
 .frame.portrait {
   display: grid;
   place-items: center;
@@ -537,7 +541,7 @@ html[lang="es"] .intro h1 {
 #viewer form {
   position: absolute;
   right: 0;
-  top: -43px;
+  top: max(-43px, calc(6px - 8.5dvh));
   z-index: 2;
 }
 body:has(dialog[open]) {
@@ -561,6 +565,11 @@ body:has(dialog[open]) {
 }
 .grid .frame {
   border: 1px solid #ffffff14;
+}
+.cardtop > :first-child,
+.next h2,
+.sectionHead h2 {
+  overflow-wrap: anywhere;
 }
 .card > a {
   display: block;
@@ -631,6 +640,7 @@ body:has(dialog[open]) {
 }
 .palette img {
   width: 28%;
+  aspect-ratio: 9/16;
   border-radius: 10px;
 }
 .palette img:nth-child(2) {
@@ -762,11 +772,12 @@ footer {
 .gallery.triple {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
-.gallery .frame {
+.gallery .frame:not([data-player]) {
   aspect-ratio: auto;
 }
-.gallery .frame[data-player] {
-  aspect-ratio: 16/9;
+.gallery .still,
+.gallery .still img {
+  height: auto;
 }
 .still img {
   object-fit: contain;
@@ -837,6 +848,8 @@ footer {
     display: none;
     position: absolute;
     inset: 100% 0 auto;
+    max-height: calc(100dvh - 100%);
+    overflow-y: auto;
     background: #101317;
     padding: 24px 5%;
     border-block: 1px solid var(--line);
@@ -963,6 +976,11 @@ footer {
   .textLink {
     font-size: 0.9rem;
     gap: 8px;
+  }
+  .cardtop > :first-child,
+  .next h2,
+  .sectionHead h2 {
+    overflow-wrap: anywhere;
   }
   .card > a {
     padding-top: 16px;

@@ -1,4 +1,7 @@
 ---
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+import { imageMetadata } from "astro/assets/utils";
 import Icon from "./Icon.astro";
 import { translate, type Locale } from "../data/profile";
 interface Props {
@@ -7,11 +10,16 @@ interface Props {
   hero?: boolean;
   eager?: boolean;
   title?: string;
+  projectUrl?: string;
 }
-const { lang, media, hero = false, eager = false, title } = Astro.props;
+const { lang, media, hero = false, eager = false, title, projectUrl } = Astro.props;
 const t = translate(lang),
   video = media.src.endsWith(".mp4"),
   rhythm = media.src.endsWith("euphoria.mp4");
+// Reserve the original aspect ratio even when a gallery image is still loading.
+const dimensions = video
+  ? undefined
+  : await imageMetadata(await readFile(join("public", media.src)), media.src);
 const bars = rhythm
   ? Array.from({ length: 119 }, (_, i) => {
       const a = Math.abs(Math.sin(i * 81.3) * Math.cos(i * 0.32));
@@ -50,6 +58,7 @@ const bars = rhythm
   {video ? (
     <div class="display">
       <video
+        {...(!hero && !eager ? { loading: "lazy" } : {})}
         src={media.src}
         poster={media.poster}
         muted
@@ -61,8 +70,19 @@ const bars = rhythm
       ></video>
     </div>
   ) : (
-    <a class="still" href={media.src} target="_blank" rel="noopener">
-      <img src={media.src} alt={media.alt[lang]} loading={eager ? "eager" : "lazy"} />
+    <a
+      class="still"
+      href={projectUrl ?? media.src}
+      target={projectUrl ? undefined : "_blank"}
+      rel={projectUrl ? undefined : "noopener"}
+    >
+      <img
+        src={media.src}
+        alt={media.alt[lang]}
+        width={dimensions?.width}
+        height={dimensions?.height}
+        loading={eager ? "eager" : "lazy"}
+      />
     </a>
   )}
   {video && (

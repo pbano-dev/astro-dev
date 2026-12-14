@@ -11,7 +11,7 @@ const projects = defineCollection({
     period: z.string(),
     priority: z.number(),
     tech: z.array(z.string()),
-    group: z.enum(["games", "systems", "graphics"]),
+    group: z.enum(["games", "systems", "graphics", "software"]),
     context: local,
     summary: local,
     cover: media,

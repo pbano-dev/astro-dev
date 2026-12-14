@@ -1,0 +1,59 @@
+---
+title: Sections
+period: '2026'
+priority: 3
+group: software
+tech: [C++20, Electron, React, Kotlin]
+context:
+  en: Music player · Desktop preview & Android alpha
+  es: Reproductor de música · Escritorio y Android en pruebas
+summary:
+  en: I built a player that lets you put a favourite solo, a chorus or a whole song in the same playlist. Try the web demo.
+  es: Creé un reproductor para mezclar solos, estribillos y canciones enteras en una misma lista. Prueba la demo web.
+cover:
+  src: /assets/projects/sections/player.webp
+  alt:
+    en: Web demo of Sections with three selectable passages from a track.
+    es: Demo web de Sections con tres fragmentos de una canción.
+links: []
+gallery: []
+story:
+  - heading:
+      en: One recording, several queue entries
+      es: Una grabación, varias entradas en la cola
+    text:
+      en: >-
+        Imagine playing the intro twice, then skipping to the solo. A file path identifies the recording,
+        but it can’t tell those two intros apart. I track each occurrence in the queue separately. If a
+        seek from the first intro arrives late, it can’t interrupt the second one.
+      es: >-
+        Imagina que escuchas la introducción dos veces y luego saltas al solo. La ruta del archivo identifica
+        la grabación, pero no distingue las dos introducciones. Por eso identifico cada entrada de la cola
+        por separado. Si una orden de la primera llega tarde, no interrumpe la segunda.
+  - heading:
+      en: A native player behind a React interface
+      es: Un reproductor nativo detrás de React
+    text:
+      en: >-
+        On desktop I put playback, the catalogue and file operations in a separate C++20 process.
+        React communicates with it through Electron. Request IDs match replies to commands, and
+        session IDs let the interface discard updates from an old player process after a restart.
+      es: >-
+        En escritorio separé la reproducción, el catálogo y las operaciones de archivos en un proceso
+        de C++20. React se comunica con él a través de Electron. Los identificadores de petición vinculan
+        cada respuesta con su orden y los de sesión permiten descartar eventos antiguos tras un reinicio.
+  - heading:
+      en: Moving a playlist to a new phone
+      es: Llevar una lista a otro móvil
+    text:
+      en: >-
+        I built the Android app separately in Kotlin with Jetpack Compose, Room and Media3.
+        A backup stores playlist order and time ranges. The audio stays on the device.
+        On a new phone the user grants access to the files again. I validate the backup and
+        restore it in a transaction so a failed import leaves the existing library intact.
+      es: >-
+        Desarrollé la aplicación de Android por separado en Kotlin con Jetpack Compose, Room y Media3.
+        La copia guarda el orden y los límites de los fragmentos. El audio se queda en el dispositivo.
+        En otro móvil el usuario vuelve a autorizar el acceso a los archivos. Valido la copia y la
+        restauro en una transacción para que un fallo no altere la biblioteca existente.
+---

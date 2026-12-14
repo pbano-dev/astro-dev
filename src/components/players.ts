@@ -100,6 +100,12 @@ function showMenu(open: boolean) {
   if (open) nav.querySelector("a")?.focus();
 }
 menu.onclick = () => showMenu(!nav.classList.contains("open"));
+document.addEventListener("focusin", (e) => {
+  const target = e.target as Node;
+  if (nav.classList.contains("open") && !nav.contains(target) && !menu.contains(target)) {
+    showMenu(false);
+  }
+});
 document.addEventListener("click", (e) => {
   if (!menu.contains(e.target as Node)) showMenu(false);
 });
@@ -109,13 +115,32 @@ document.addEventListener("keydown", (e) => {
     menu.focus();
   }
 });
-for (const button of document.querySelectorAll<HTMLButtonElement>("[data-filter]")) {
-  button.onclick = () => {
-    document
-      .querySelectorAll("[data-filter]")
-      .forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
-    document.querySelectorAll<HTMLElement>("[data-group]").forEach((card) => {
-      card.hidden = button.dataset.filter !== "all" && card.dataset.group !== button.dataset.filter;
+const filters = [...document.querySelectorAll<HTMLButtonElement>("[data-filter]")];
+if (filters.length) {
+  const cards = document.querySelectorAll<HTMLElement>("[data-group]");
+  const count = document.querySelector<HTMLElement>("[data-count]");
+  const language = document.querySelector<HTMLAnchorElement>(".lang");
+  const applyFilter = () => {
+    const key = location.hash.slice(1);
+    const group = filters.some((button) => button.dataset.filter === key) ? key : "all";
+    filters.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.filter === group)));
+    let visible = 0;
+    cards.forEach((card) => {
+      card.hidden = group !== "all" && card.dataset.group !== group;
+      if (!card.hidden) visible++;
     });
+    if (count) count.textContent = String(visible);
+    if (language) language.hash = group === "all" ? "" : group;
   };
+  for (const button of filters) {
+    button.onclick = () => {
+      if (button.getAttribute("aria-pressed") === "true") return;
+      const group = button.dataset.filter!;
+      const hash = group === "all" ? "" : "#" + group;
+      history.pushState(null, "", location.pathname + location.search + hash);
+      applyFilter();
+    };
+  }
+  window.addEventListener("hashchange", applyFilter);
+  applyFilter();
 }

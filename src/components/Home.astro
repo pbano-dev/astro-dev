@@ -2,92 +2,152 @@
 import type { CollectionEntry } from "astro:content";
 import Icon from "./Icon.astro";
 import MediaFrame from "./MediaFrame.astro";
+import SectionsDemo from "./SectionsDemo.astro";
 import ProjectCard from "./ProjectCard.astro";
 import { type Locale, translate, url, profile } from "../data/profile";
 interface Props {
   lang: Locale;
   projects: CollectionEntry<"projects">[];
+  software?: boolean;
 }
-const { lang, projects } = Astro.props;
-const t = translate(lang),
-  rhythm = projects.find((p) => p.id === "parry-shift")!;
+const { lang, projects, software = false } = Astro.props;
+const t = translate(lang);
 const href = (path: string) => url(lang, path);
+const byId = (id: string) => {
+  const match = projects.find((p) => p.id === id);
+  if (!match) throw Error("Unknown featured project: " + id);
+  return match;
+};
+const selected = (
+  software
+    ? ["gamefactory-core", "suffer-engine", "human-fall-flat-2", "sections"]
+    : ["human-fall-flat-2", "sections", "oona-the-druids-path", "suffer-engine"]
+).map(byId);
 ---
 
-<section class="hero">
+<section class:list={["hero", { software }]}>
   <div class="wrap heroInner">
     <div class="intro">
-      <div class="location">
+      <a class="location" href={href("contact")}>
         <span class="dot"></span>
-        {t("Spain · Remote only", "España · Solo en remoto")}
-      </div>
+        {t("Open to remote roles · Spain", "Disponible en remoto · España")}
+      </a>
       <h1>
-        {t("Game", "Ingeniero de")}
+        {software ? t("Software", "Ingeniero de") : t("Game", "Ingeniero de")}
         <br />
         <em>
-          {t("Engineer", "videojuegos")}<span>.</span>
+          {software ? t("Engineer", "software") : t("Engineer", "videojuegos")}<span>.</span>
         </em>
       </h1>
-      <p>
-        {t(
-          "I built Unity gameplay systems and tools for ",
-          "Programé mecánicas y herramientas en Unity y C# para ",
-        )}
-        <a href={href("projects/human-fall-flat-2")}>Human Fall Flat 2</a>
-        {t(" at No Brakes Games. I’m now co-founding ", " en No Brakes Games. Ahora estoy cofundando ")}
-        <a href={profile.studio}>Paleblood Studio</a>
-        {t(" and building ", " y desarrollando ")}
-        <a href={href("projects/parry-shift")}>Parry Shift</a>
-        {t(" using AI to prototype and refine gameplay.", " con ayuda de IA.")}
-      </p>
+      {software ? (
+        <p>
+          {t(
+            "I build desktop and Android apps, including ",
+            "Desarrollo aplicaciones de escritorio y Android como ",
+          )}
+          <a href={href("projects/sections")}>Sections</a>{t(
+            ", a music player for your favourite parts of a song. I also build ",
+            ", un reproductor para escuchar tus partes favoritas de una canción. También creo ",
+          )}
+          <a href={href("projects/gamefactory-core")}>{t("developer tools", "herramientas de desarrollo")}</a>
+          {t(" at Paleblood Studio.", " en Paleblood Studio.")}
+        </p>
+      ) : (
+        <p>
+          {t(
+            "I built multiplayer interactions and tools for ",
+            "Programé mecánicas multijugador y herramientas para ",
+          )}
+          <a href={href("projects/human-fall-flat-2")}>Human Fall Flat 2</a>
+          {t(" at No Brakes Games. I’m now co-founding ", " en No Brakes Games. Soy cofundador de ")}
+          <a href={profile.studio}>Paleblood Studio</a>
+          {t(" and building ", " y desarrollo ")}
+          <a href={href("projects/parry-shift")}>Parry Shift</a>
+          {t(" with ", " con ")}
+          <a href={href("engineering-notes")}>{t("AI-assisted coding", "ayuda de IA")}</a>.
+        </p>
+      )}
       <div class="actions">
-        <a class="btn" href="#work">
-          {t("View work", "Ver proyectos")} <Icon name="down" />
+        <a class="btn" href={software ? href("projects/sections") : "#work"}>
+          {software ? t("Explore Sections", "Ver Sections") : t("View work", "Ver proyectos")}{" "}
+          <Icon name={software ? "right" : "down"} />
         </a>
-        <a class="btn outline" href={profile.cv} download>
+        <a class="btn outline" href={software ? profile.softwareCV : profile.cv} download>
           {t("Download CV", "Descargar CV")} <Icon name="download" />
         </a>
       </div>
     </div>
-    <MediaFrame media={rhythm.data.cover} lang={lang} hero title="Parry Shift" />
+    {software ? (
+      <SectionsDemo lang={lang} />
+    ) : (
+      <MediaFrame media={byId("parry-shift").data.cover} lang={lang} hero title="Parry Shift" />
+    )}
   </div>
 </section>
 <section class="wrap block" id="work">
   <div class="sectionHead">
     <h2>
-      {t("Selected work", "Proyectos destacados")}<em>.</em>
+      {software
+        ? t("Systems & tools", "Sistemas y herramientas")
+        : t("Selected work", "Proyectos destacados")}<em>.</em>
     </h2>
     <a class="textLink" href={href("projects")}>
       {t("All projects", "Ver todos")} <Icon name="right" />
     </a>
   </div>
   <div class="grid">
-    {[projects[1], rhythm, projects[2], projects[3]].map((project) => (
+    {selected.map((project) => (
       <ProjectCard project={project} lang={lang} />
     ))}
   </div>
+  <a class="textLink alternate" href={software ? url(lang) : href("software")}>
+    {software ? t("Explore my game development work", "Ver mi trabajo en videojuegos") : t("Explore my software engineering work", "Ver mi trabajo en software")} <Icon name="right"/>
+  </a>
 </section>
 <section class="wrap process">
   <div>
-    <div class="eyebrow">{t("AI & process", "IA y proceso")}</div>
-    <h2>{t("How should a perfect hit feel?", "¿Cómo se siente un acierto perfecto?")}</h2>
+    <div class="eyebrow">{t("AI & process", "IA y proceso")} / Parry Shift</div>
+    <h2>{t("Faster frames, same game?", "¿Más fluido sin cambiar las reglas?")}</h2>
     <p>
       {t(
-        "In Parry Shift we use AI to generate code. My job is to decide what feels right under your thumb, from the timing of a flash to what happens after a miss.",
-        "En Parry Shift usamos IA para generar código. Yo decido cómo debe responder el juego a tu dedo, desde el instante de un destello hasta lo que ocurre al fallar.",
+        "I used the same recorded inputs to check a rendering change. One background got much faster. Another still missed the frame budget. Here’s how I checked that both versions scored every hit the same way.",
+        "Probé un cambio de renderizado con las mismas pulsaciones. Un fondo mejoró mucho y otro seguía tardando demasiado en dibujarse. Así comprobé que ambas versiones puntuaban igual cada acierto.",
       )}
     </p>
     <a class="textLink" href={href("engineering-notes")}>
-      {t("Read my development notes", "Leer mis notas de desarrollo")} <Icon name="right" />
+      {t("See the test results", "Ver los resultados")} <Icon name="right" />
     </a>
   </div>
   <div class="palette">
-    {["ink", "one-beat", "sorbet"].map((f, i) => (
-      <img
-        src={"/assets/projects/parry-shift/" + f + ".webp"}
-        loading="lazy"
-        alt={t("Parry Shift · Colour study ", "Parry Shift · Prueba de color ") + (i + 1)}
-      />
+    {byId("parry-shift").data.gallery.map((m) => (
+      <img src={m.src} loading="lazy" alt={m.alt[lang]} />
     ))}
   </div>
 </section>
+<style>
+  .alternate {
+    margin: 32px auto 0;
+  }
+  .location {
+    width: fit-content;
+  }
+  .software {
+    background: radial-gradient(ellipse at 75% 40%, #361e552e, transparent 58%);
+  }
+  .software .heroInner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 5%;
+  }
+  html[lang="en"] .software h1 {
+    font-size: clamp(4rem, 8.35vw, 8.2rem);
+  }
+  @media (max-width: 720px) {
+    .software .heroInner {
+      grid-template-columns: 100%;
+      gap: 34px;
+    }
+    html[lang="en"] .software h1 {
+      font-size: clamp(3.6rem, 16vw, 6rem);
+    }
+  }
+</style>

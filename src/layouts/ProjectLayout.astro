@@ -2,6 +2,7 @@
 import type { CollectionEntry } from "astro:content";
 import { type Locale, url, translate } from "../data/profile";
 import MediaFrame from "../components/MediaFrame.astro";
+import SectionsDemo from "../components/SectionsDemo.astro";
 import Icon from "../components/Icon.astro";
 interface Props {
   lang: Locale;
@@ -33,15 +34,26 @@ const song = project.id === "parry-shift";
           <span>{name}</span>
         ))}
       </div>
-      <div class="actions">
-        {links.map((l) => (
-          <a href={l.href} class="textLink">
-            {l.label[lang]} <Icon name="upRight" />
-          </a>
-        ))}
-      </div>
+      {links.length > 0 && (
+        <div class="actions">
+          {links.map((l) => (
+            <a href={l.href} class="textLink">
+              {l.label[lang]} <Icon name="upRight" />
+            </a>
+          ))}
+        </div>
+      )}
+      {project.data.group === "software" && (
+        <a class="textLink" style="margin-top:1rem" href={url(lang, "software")}>
+          {t("Software profile", "Perfil de software")} <Icon name="right" />
+        </a>
+      )}
     </div>
-    <MediaFrame lang={lang} media={cover} eager />
+    {project.id === "sections" ? (
+      <SectionsDemo lang={lang} />
+    ) : (
+      <MediaFrame lang={lang} media={cover} eager />
+    )}
   </div>
   <div class="story">
     {story.map(({ heading, text }, i) => (
@@ -54,7 +66,7 @@ const song = project.id === "parry-shift";
       </section>
     ))}
   </div>
-  {song && (
+  {(song || project.id === "gamefactory-core") && (
     <a href={url(lang, "engineering-notes")} class="textLink">
       {t("How I work with AI", "Cómo trabajo con IA")} <Icon name="right" />
     </a>

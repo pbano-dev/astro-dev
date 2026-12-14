@@ -6,16 +6,18 @@ import Icon from "./Icon.astro";
 interface Props {
   project: CollectionEntry<"projects">;
   lang: Locale;
+  heading?: "h2" | "h3";
 }
-const { project, lang } = Astro.props;
+const { project, lang, heading: Heading = "h3" } = Astro.props;
+const projectUrl = url(lang, "projects/" + project.id);
 const { title, cover, tech, context, group, summary } = project.data;
 ---
 
 <article class="card" data-group={group}>
-  <MediaFrame media={cover} lang={lang} />
-  <a href={url(lang, "projects/" + project.id)}>
+  <MediaFrame media={cover} lang={lang} projectUrl={projectUrl} />
+  <a href={projectUrl}>
     <div class="cardtop">
-      <h3>{title}</h3>
+      <Heading>{title}</Heading>
       <Icon name="upRight" size={25} />
     </div>
     <div class="credit">{context[lang]}</div>

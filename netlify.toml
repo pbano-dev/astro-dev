@@ -4,3 +4,8 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+[[redirects]]
+  from = "/assets/cv/Pablo_BB_Software_Engineer.pdf"
+  to = "/assets/cv/Pablo_Bano_Benito_Software_Engineer.pdf"
+  status = 301
