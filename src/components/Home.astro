@@ -1,0 +1,93 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Icon from "./Icon.astro";
+import MediaFrame from "./MediaFrame.astro";
+import ProjectCard from "./ProjectCard.astro";
+import { type Locale, translate, url, profile } from "../data/profile";
+interface Props {
+  lang: Locale;
+  projects: CollectionEntry<"projects">[];
+}
+const { lang, projects } = Astro.props;
+const t = translate(lang),
+  rhythm = projects.find((p) => p.id === "parry-shift")!;
+const href = (path: string) => url(lang, path);
+---
+
+<section class="hero">
+  <div class="wrap heroInner">
+    <div class="intro">
+      <div class="location">
+        <span class="dot"></span>
+        {t("Spain · Remote only", "España · Solo en remoto")}
+      </div>
+      <h1>
+        {t("Game", "Ingeniero de")}
+        <br />
+        <em>
+          {t("Engineer", "videojuegos")}<span>.</span>
+        </em>
+      </h1>
+      <p>
+        {t(
+          "I built Unity gameplay systems and tools for ",
+          "Programé mecánicas y herramientas en Unity y C# para ",
+        )}
+        <a href={href("projects/human-fall-flat-2")}>Human Fall Flat 2</a>
+        {t(" at No Brakes Games. I’m now co-founding ", " en No Brakes Games. Ahora estoy cofundando ")}
+        <a href={profile.studio}>Paleblood Studio</a>
+        {t(" and building ", " y desarrollando ")}
+        <a href={href("projects/parry-shift")}>Parry Shift</a>
+        {t(" using AI to prototype and refine gameplay.", " con ayuda de IA.")}
+      </p>
+      <div class="actions">
+        <a class="btn" href="#work">
+          {t("View work", "Ver proyectos")} <Icon name="down" />
+        </a>
+        <a class="btn outline" href={profile.cv} download>
+          {t("Download CV", "Descargar CV")} <Icon name="download" />
+        </a>
+      </div>
+    </div>
+    <MediaFrame media={rhythm.data.cover} lang={lang} hero title="Parry Shift" />
+  </div>
+</section>
+<section class="wrap block" id="work">
+  <div class="sectionHead">
+    <h2>
+      {t("Selected work", "Proyectos destacados")}<em>.</em>
+    </h2>
+    <a class="textLink" href={href("projects")}>
+      {t("All projects", "Ver todos")} <Icon name="right" />
+    </a>
+  </div>
+  <div class="grid">
+    {[projects[1], rhythm, projects[2], projects[3]].map((project) => (
+      <ProjectCard project={project} lang={lang} />
+    ))}
+  </div>
+</section>
+<section class="wrap process">
+  <div>
+    <div class="eyebrow">{t("AI & process", "IA y proceso")}</div>
+    <h2>{t("How should a perfect hit feel?", "¿Cómo se siente un acierto perfecto?")}</h2>
+    <p>
+      {t(
+        "In Parry Shift we use AI to generate code. My job is to decide what feels right under your thumb, from the timing of a flash to what happens after a miss.",
+        "En Parry Shift usamos IA para generar código. Yo decido cómo debe responder el juego a tu dedo, desde el instante de un destello hasta lo que ocurre al fallar.",
+      )}
+    </p>
+    <a class="textLink" href={href("engineering-notes")}>
+      {t("Read my development notes", "Leer mis notas de desarrollo")} <Icon name="right" />
+    </a>
+  </div>
+  <div class="palette">
+    {["ink", "one-beat", "sorbet"].map((f, i) => (
+      <img
+        src={"/assets/projects/parry-shift/" + f + ".webp"}
+        loading="lazy"
+        alt={t("Parry Shift · Colour study ", "Parry Shift · Prueba de color ") + (i + 1)}
+      />
+    ))}
+  </div>
+</section>

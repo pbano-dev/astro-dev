@@ -1,55 +1,35 @@
 ---
-title: "Equalizer"
-subtitle: "C++ / OpenGL and SoLoud audio-visualizer where geometry reacts to music buffers."
-summary: "Compact graphics/audio experiment using SoLoud to read audio buffers and drive geometric shapes that change form and scale according to the rhythm of the music. Secondary visual project, not a headline systems case study."
-period: "2022"
-role: "C++ Graphics / Audio Programmer"
-type: "Tool"
-tags:
-  - C++
-  - Audio
-  - OpenGL
-status: "Technical demo"
-featured: false
+title: Equalizer
+period: '2022'
 priority: 8
+group: graphics
 tech:
   - C++
   - OpenGL
   - SoLoud
-  - Audio buffers
-  - Real-time visualization
-cover: "/assets/projects/equalizer/equalizer.mp4"
-coverPoster: "/assets/projects/equalizer/equalizer-poster.webp"
-coverAlt: "Equalizer animated audio-visualizer preview"
-accent: "#f472b6"
-metrics:
-  - value: "Audio"
-    label: "buffer-driven visuals"
-  - value: "OpenGL"
-    label: "real-time rendering"
-highlights:
-  - "Used SoLoud for audio playback and buffer inspection."
-  - "Mapped runtime audio data to visual shape changes."
-  - "Built a compact real-time audiovisual demo."
-gallery:
-  - src: "/assets/projects/equalizer/equalizer.mp4"
-    type: "video"
-    poster: "/assets/projects/equalizer/equalizer-poster.webp"
-    alt: "Equalizer animated visualization"
-  - src: "/assets/projects/equalizer/equalizer_1.webp"
-    alt: "Equalizer OpenGL audio visualizer screenshot"
+context:
+  en: Audio visualizer
+  es: Visualizador de audio
+summary:
+  en: Geometry driven by a live audio buffer.
+  es: Geometría que reacciona al audio en tiempo real.
+cover:
+  src: /assets/projects/equalizer/equalizer.mp4
+  poster: /assets/projects/equalizer/equalizer-poster.webp
+  alt:
+    en: A ring of bars pulses to the music.
+    es: Un anillo de barras sigue el ritmo de la música.
+links: []
+gallery: []
+story:
+  - heading:
+      en: Drawing sound
+      es: Dibujar el sonido
+    text:
+      en: >-
+        I used SoLoud for playback and read the audio buffer to drive the shape and scale of geometry in
+        OpenGL. The changing silhouette makes the rhythm visible even with the clip muted.
+      es: >-
+        Usé SoLoud para reproducir el audio y leí el búfer para cambiar la forma y la escala de la
+        geometría en OpenGL. La silueta permite ver el ritmo incluso con el vídeo silenciado.
 ---
-
-## Overview
-
-Equalizer is a small C++ audio-visual graphics application. It uses SoLoud for audio playback and buffer access, then maps the audio signal to real-time geometric transformations rendered through OpenGL.
-
-## My contribution
-
-- Built or integrated audio playback and buffer access with SoLoud.
-- Connected runtime audio data to visual shape changes.
-- Worked on real-time rendering of reactive geometry.
-
-## Portfolio role
-
-This project is best treated as a visual supporting piece. It demonstrates a feedback loop from runtime data to rendering output, but it should not take attention away from Human Fall Flat 2 or SufferEngine.

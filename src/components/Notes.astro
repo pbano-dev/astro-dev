@@ -1,0 +1,80 @@
+---
+import { url, translate, type Locale } from "../data/profile";
+import Icon from "./Icon.astro";
+import MediaFrame from "./MediaFrame.astro";
+import { getEntry } from "astro:content";
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props,
+  t = translate(lang),
+  song = (await getEntry("projects", "parry-shift"))!;
+---
+
+<div class="wrap page">
+  <div class="feature">
+    <div>
+      <div class="eyebrow">{t("AI & process", "IA y proceso")} / Paleblood Studio</div>
+      <h1>
+        {t("How I build with AI", "Cómo trabajo con IA")}<em>.</em>
+      </h1>
+      <p>
+        {t(
+          "We use AI to generate code throughout development on Parry Shift. I direct the design iterations, play the result and decide what to change. Here’s what that means for a game played with a single finger.",
+          "En Parry Shift generamos código con IA durante todo el desarrollo. Dirijo las iteraciones de diseño, pruebo el resultado y decido qué cambiar. Así se traduce ese trabajo en un juego que se controla con un dedo.",
+        )}
+      </p>
+    </div>
+    <MediaFrame lang={lang} media={song.data.cover} />
+  </div>
+  <div class="story">
+    <section>
+      <span class="num">01</span>
+      <div>
+        <h2>{t("Start with a player decision", "Empezar por una decisión del jugador")}</h2>
+        <p>
+          {t(
+            "A note is about to reach the centre. Do you take the safe hit now or risk waiting for a perfect one? That choice depends on what you can read in a fraction of a second. I focus each iteration on a specific part of that choice, like the moment the ring lights up.",
+            "Una nota se acerca al centro. ¿Pulsas ya o arriesgas para lograr el acierto perfecto? La elección depende de lo que puedas leer en una fracción de segundo. Centro cada iteración en un detalle concreto, como el momento en que se ilumina el aro.",
+          )}
+        </p>
+      </div>
+    </section>
+    <section>
+      <span class="num">02</span>
+      <div>
+        <h2>{t("Keep the next note visible", "No perder de vista la siguiente nota")}</h2>
+        <p>
+          {t(
+            "A flash can feel great on an isolated hit and get in the way on a fast passage. That’s the feedback I can give an AI coding tool: change the visual response, preserve the input timing and check what happens when two notes arrive close together.",
+            "Un destello puede funcionar muy bien en un golpe aislado y estorbar en un tramo rápido. Esa observación se traduce en una instrucción concreta para la IA. Cambiar la respuesta visual, conservar el tiempo de entrada y comprobar qué ocurre cuando llegan dos notas seguidas.",
+          )}
+        </p>
+      </div>
+    </section>
+    <section>
+      <span class="num">03</span>
+      <div>
+        <h2>{t("Separate a rule from a feeling", "Distinguir las reglas de las sensaciones")}</h2>
+        <p>
+          {t(
+            "Three last-second deflections earn a shield. We can check that rule with repeatable inputs. Whether a player recognises the shield in time to take their next risk is a different question. That’s where I go back to playing.",
+            "Tres desvíos en el último instante dan un escudo. Podemos comprobar esa regla repitiendo las mismas pulsaciones. Saber si el jugador reconoce el escudo a tiempo para volver a arriesgar exige otra prueba. Ahí vuelvo a jugar.",
+          )}
+        </p>
+      </div>
+    </section>
+  </div>
+  <div class="palette full">
+    {song.data.gallery.map((m) => (
+      <img src={m.src} alt={m.alt[lang]} loading="lazy" />
+    ))}
+  </div>
+  <a class="next" href={url(lang, "projects/parry-shift")}>
+    <div>
+      <div class="eyebrow">{t("See the game", "Ver el juego")}</div>
+      <h2>Parry Shift</h2>
+    </div>
+    <Icon name="right" size={36} />
+  </a>
+</div>

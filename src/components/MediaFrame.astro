@@ -1,27 +1,110 @@
 ---
-const {
-  src,
-  alt = "",
-  poster,
-  class: className = "",
-  loading = "lazy",
-} = Astro.props;
-
-const isVideo = typeof src === "string" && /\.(mp4|webm)$/i.test(src);
+import Icon from "./Icon.astro";
+import { translate, type Locale } from "../data/profile";
+interface Props {
+  lang: Locale;
+  media: { src: string; poster?: string; alt: Record<Locale, string> };
+  hero?: boolean;
+  eager?: boolean;
+  title?: string;
+}
+const { lang, media, hero = false, eager = false, title } = Astro.props;
+const t = translate(lang),
+  video = media.src.endsWith(".mp4"),
+  rhythm = media.src.endsWith("euphoria.mp4");
+const bars = rhythm
+  ? Array.from({ length: 119 }, (_, i) => {
+      const a = Math.abs(Math.sin(i * 81.3) * Math.cos(i * 0.32));
+      const h = 2 + Math.sin((i / 118) * Math.PI) * (5 + a * a * 76);
+      return {
+        d: "M" + ((i - 59) * 5.3).toFixed(1) + " " + (-h).toFixed(1) + "v" + (2 * h).toFixed(1),
+        alpha: (0.18 + 0.65 * a).toFixed(2),
+      };
+    })
+  : [];
 ---
 
-{isVideo ? (
-  <video
-    src={src}
-    poster={poster}
-    class={className}
-    autoplay
-    muted
-    loop
-    playsinline
-    preload="metadata"
-    aria-label={alt}
-  />
-) : (
-  <img src={src} alt={alt} class={className} loading={loading} />
-)}
+<figure class:list={["frame", { heroFrame: hero, portrait: rhythm }]} data-player={video || undefined}>
+  {rhythm && (
+    <div class="radar" aria-hidden="true">
+      <svg viewBox="0 0 640 540" fill="none">
+        <g transform="translate(320 270)" stroke="currentColor">
+          <circle r="218" stroke-dasharray="1 9" opacity=".65" stroke-width="6" />
+          <circle r="207" opacity=".22" />
+          <circle r="174" opacity=".2" stroke-dasharray="3 5" />
+          <ellipse rx="298" ry="99" transform="rotate(-32)" opacity=".55" />
+          <ellipse rx="295" ry="101" transform="rotate(-35)" opacity=".18" />
+          {bars.map((bar) => (
+            <path d={bar.d} opacity={bar.alpha} stroke-width="2.6" />
+          ))}
+          <g fill="currentColor" stroke="none">
+            <path d="M-219-138h6v9h9v6h-9v9h-6v-9h-9v-6h9zm413 238h5v8h8v5h-8v8h-5v-8h-8v-5h8z" />
+            <circle cx="-242" cy="147" r="5" />
+            <circle cx="238" cy="-135" r="4" />
+            <path d="M161-181h9v9h-9zm-316 345h6v6h-6z" />
+          </g>
+        </g>
+      </svg>
+    </div>
+  )}
+  {video ? (
+    <div class="display">
+      <video
+        src={media.src}
+        poster={media.poster}
+        muted
+        loop
+        playsinline
+        controls
+        preload="none"
+        aria-label={media.alt[lang]}
+      ></video>
+    </div>
+  ) : (
+    <a class="still" href={media.src} target="_blank" rel="noopener">
+      <img src={media.src} alt={media.alt[lang]} loading={eager ? "eager" : "lazy"} />
+    </a>
+  )}
+  {video && (
+    <div class="playerbar">
+      {hero && (
+        <a class="playing" href={(lang === "es" ? "/es" : "") + "/projects/parry-shift/"}>
+          <span class="wave" aria-hidden="true">
+            <i></i>
+            <i></i>
+            <i></i>
+            <i></i>
+            <i></i>
+          </span>
+          {title}
+          <Icon name="upRight" size={16} />
+        </a>
+      )}
+      <div class="controls">
+        <button
+          data-play
+          aria-label={t("Play", "Reproducir")}
+          data-off={t("Play", "Reproducir")}
+          data-on={t("Pause", "Pausar")}
+        >
+          <Icon name="play" />
+          <Icon name="pause" />
+        </button>
+        {rhythm && (
+          <button
+            data-sound
+            aria-label={t("Enable sound", "Activar sonido")}
+            data-off={t("Enable sound", "Activar sonido")}
+            data-on={t("Mute", "Silenciar")}
+          >
+            <Icon name="muted" />
+            <Icon name="sound" />
+          </button>
+        )}
+        <button data-expand aria-label={t("Enlarge video", "Ampliar vídeo")}>
+          <Icon name="expand" />
+        </button>
+      </div>
+    </div>
+  )}
+</figure>

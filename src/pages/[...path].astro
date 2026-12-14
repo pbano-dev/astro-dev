@@ -1,0 +1,203 @@
+---
+import { getCollection, type CollectionEntry } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ProjectLayout from "../layouts/ProjectLayout.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import Home from "../components/Home.astro";
+import Notes from "../components/Notes.astro";
+import Icon from "../components/Icon.astro";
+import { profile, translate, url, routes, type Locale } from "../data/profile";
+
+export async function getStaticPaths() {
+  const projects = (await getCollection("projects")).sort((a, b) => a.data.priority - b.data.priority);
+  return (["en", "es"] as const).flatMap((lang) =>
+    [...routes, ...projects.map((p) => "projects/" + p.id)].map((path) => ({
+      params: { path: url(lang, path).slice(1, -1) || undefined },
+      props: { path, lang, projects },
+    })),
+  );
+}
+interface Props {
+  path: string;
+  lang: Locale;
+  projects: CollectionEntry<"projects">[];
+}
+const { path, lang, projects } = Astro.props;
+const t = translate(lang);
+const i = projects.findIndex((p) => "projects/" + p.id === path),
+  current = projects[i];
+const names: Record<string, string> = {
+  projects: t("Projects", "Proyectos"),
+  "engineering-notes": t("AI & process", "IA y proceso"),
+  about: t("About", "Perfil"),
+  contact: t("Contact", "Contacto"),
+};
+const title = path
+  ? (current?.data.title || names[path]) + " | " + profile.name
+  : profile.name + " | " + t("Game Engineer", "Ingeniero de videojuegos") + " · Unity, C# & Godot";
+const descriptions: Record<string, string> = {
+  "": t(
+    "Gameplay systems and tools for Human Fall Flat 2 at No Brakes Games. Now building Parry Shift at Paleblood Studio with AI-assisted development.",
+    "Mecánicas y herramientas para Human Fall Flat 2 en No Brakes Games. Ahora desarrollo Parry Shift en Paleblood Studio con ayuda de IA.",
+  ),
+  projects: t(
+    "Games, tools and graphics projects by Pablo Bañó Benito, from multiplayer physics in Unity to rhythm gameplay in Godot.",
+    "Videojuegos, herramientas y gráficos de Pablo Bañó Benito, desde físicas multijugador en Unity hasta ritmo en Godot.",
+  ),
+  "engineering-notes": t(
+    "How I use AI in game development and test the results through play.",
+    "Cómo uso IA para desarrollar videojuegos y evalúo el resultado al jugar.",
+  ),
+  about: t(
+    "Pablo Bañó Benito, game engineer in Spain. Paleblood Studio, No Brakes Games and C++ engine development.",
+    "Pablo Bañó Benito, ingeniero de videojuegos en España. Paleblood Studio, No Brakes Games y motores en C++.",
+  ),
+  contact: t(
+    "Contact Pablo Bañó Benito for remote engineering roles or Paleblood Studio collaborations.",
+    "Contacta con Pablo Bañó Benito para trabajar en remoto o colaborar con Paleblood Studio.",
+  ),
+};
+---
+
+<BaseLayout
+  lang={lang}
+  path={path}
+  title={title}
+  description={current?.data.summary[lang] ?? descriptions[path]}
+  image={current?.data.cover.poster ?? current?.data.cover.src ?? "/assets/portfolio.jpg"}
+>
+  {!path && <Home lang={lang} projects={projects} />}
+  {current && <ProjectLayout lang={lang} project={current} next={projects[(i + 1) % projects.length]} />}
+  {path === "projects" && (
+    <div class="wrap page">
+      <div class="eyebrow">
+        {t("Portfolio", "Portfolio")} / {projects.length}
+      </div>
+      <h1>
+        {names[path]}<em>.</em>
+      </h1>
+      <div class="filters" role="group" aria-label={t("Filter projects", "Filtrar proyectos")}>
+        {[
+          ["all", t("All", "Todos")],
+          ["games", t("Games", "Juegos")],
+          ["systems", t("Engines & simulation", "Motores y simulación")],
+          ["graphics", t("Graphics & audio", "Gráficos y audio")],
+        ].map(([key, label]) => (
+          <button data-filter={key} aria-pressed={key === "all" ? "true" : "false"}>
+            {label}
+          </button>
+        ))}
+      </div>
+      <div class="grid">
+        {projects.map((project) => (
+          <ProjectCard project={project} lang={lang} />
+        ))}
+      </div>
+    </div>
+  )}
+  {path === "engineering-notes" && <Notes lang={lang} />}
+  {path === "about" && (
+    <div class="wrap page">
+      <div class="eyebrow">{t("About me", "Sobre mí")}</div>
+      <h1>
+        {profile.name}<em>.</em>
+      </h1>
+      <p class="lead">
+        {t(
+          "I’m a game engineer based in Spain. I like work that sits between the player and the engine, whether that’s tuning a jump, tracking down a multiplayer bug or giving designers a faster way to test an idea.",
+          "Soy ingeniero de videojuegos y vivo en España. Me gusta trabajar entre el jugador y el motor, desde ajustar un salto o investigar un fallo multijugador hasta dar al equipo de diseño una forma más rápida de probar una idea.",
+        )}
+      </p>
+      <div class="actions">
+        <a class="btn" href={profile.cv}>
+          {t("View CV", "Ver CV")} <Icon name="upRight" />
+        </a>
+        <a class="btn outline" href={profile.linkedin}>
+          LinkedIn <Icon name="upRight" />
+        </a>
+      </div>
+      <div class="story timeline">
+        {[
+          [
+            t("Now", "Ahora"),
+            "Paleblood Studio",
+            t(
+              "I’m co-founding an independent studio and directing gameplay and UX iterations for Parry Shift, our first Android game. We work in Godot and use AI to generate code.",
+              "Estoy cofundando un estudio independiente y dirijo las iteraciones de jugabilidad e interfaz de Parry Shift, nuestro primer juego para Android. Trabajamos con Godot y generamos código con IA.",
+            ),
+            "parry-shift",
+          ],
+          [
+            "2022–2025",
+            "No Brakes Games",
+            t(
+              "From Junior Programmer to Programmer on Human Fall Flat 2. I built gameplay systems in Unity and C#, profiled runtime performance and worked with design, audio and QA.",
+              "De Junior Programmer a Programmer en Human Fall Flat 2. Programé sistemas en Unity y C#, analicé el rendimiento y colaboré con diseño, audio y QA.",
+            ),
+            "human-fall-flat-2",
+          ],
+          [
+            "2021",
+            "Sheffield Hallam University",
+            "BSc (Hons) Computer Science for Games · First Class Honours",
+            "",
+          ],
+          ["2017–2020", "ESAT", "Higher National Diploma in Computing · Video Games Programming", ""],
+        ].map(([time, name, body, slug]) => (
+          <section>
+            <span class="num">{time}</span>
+            <div>
+              <h2>{name}</h2>
+              <p>{body}</p>
+              {slug && (
+                <a class="textLink" href={url(lang, "projects/" + slug)}>
+                  {t("View project", "Ver proyecto")} <Icon name="right" />
+                </a>
+              )}
+            </div>
+          </section>
+        ))}
+      </div>
+    </div>
+  )}
+  {path === "contact" && (
+    <div class="wrap page contactPage">
+      <div class="eyebrow">{names[path]}</div>
+      <h1>
+        {t("Let’s talk", "Hablemos")}<em>.</em>
+      </h1>
+      <p class="lead">
+        {t(
+          "I’m open to remote roles in gameplay, systems and developer tools. I’m based in Spain, authorised to work in the EU and work in English and Spanish.",
+          "Busco oportunidades en remoto en programación de videojuegos, sistemas y herramientas. Vivo en España, tengo permiso de trabajo en la UE y trabajo en español e inglés.",
+        )}
+      </p>
+      <a class="email" href={"mailto:" + profile.email}>
+        {profile.email} <Icon name="upRight" />
+      </a>
+      <div class="actions">
+        <a class="btn" href={profile.linkedin}>
+          LinkedIn <Icon name="upRight" />
+        </a>
+        <a class="btn outline" href={profile.github}>
+          GitHub <Icon name="upRight" />
+        </a>
+        <a class="btn outline" href={profile.cv}>
+          {t("View CV", "Ver CV")} <Icon name="download" />
+        </a>
+      </div>
+      <div class="studio">
+        <h2>{t("Studio collaborations", "Colaboraciones con el estudio")}</h2>
+        <p>
+          {t(
+            "For game collaborations, press or Parry Shift, reach us at Paleblood Studio.",
+            "Para proyectos en común, prensa o consultas sobre Parry Shift, escríbenos a Paleblood Studio.",
+          )}
+        </p>
+        <a class="textLink" href={profile.studio + "contact/"}>
+          Paleblood Studio <Icon name="upRight" />
+        </a>
+      </div>
+    </div>
+  )}
+</BaseLayout>

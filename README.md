@@ -1,49 +1,27 @@
-# pbano-dev-portfolio
+# Pablo Bañó Benito — Portfolio
 
-Astro portfolio for Pablo Bano Benito, redesigned as a static technical portfolio with project case studies, optimized media and deploy-ready configuration.
+Static Astro site at https://pablobanobenito.com/. English is served at the root and Spanish under /es/. Routes for both languages are generated in src/pages/[...path].astro.
 
 ## Local development
 
-```bash
-npm install
-npm run dev
-```
+Use Node 22.12+ and npm.
 
-Open <http://localhost:4321>.
+    npm ci
+    npm run dev
+    npm run build
+    node scripts/verify.mjs
+    npm run preview
 
-## Production check
+Netlify publishes dist/ after the production branch builds. See netlify.toml.
 
-```bash
-npm run build
-npm run preview
-```
+## Content
 
-## Deploy
+- Edit bilingual project frontmatter in src/content/projects/*.mdx. Each entry has a unique priority, a group, localized captions and a story. Use src/content.config.ts for the schema.
+- Contact and social links live in src/data/profile.ts. The public English PDF is in public/assets/cv/.
+- Update Parry Shift’s internal testing status in the project, profile and CV only once the store listing is public.
+- Project media is self-hosted under public/assets/projects/. Parry Shift footage and stills come from the studio’s public game page. Include posters and descriptive labels with videos.
+- The player uses silent inline previews when visible and respects reduced motion and data saving. Use the speaker control to hear Parry Shift. Use the expand control for seeking and native playback options.
 
-The project includes `netlify.toml`:
+## Checks before publishing
 
-```toml
-[build]
-  command = "npm run build"
-  publish = "dist"
-```
-
-## Content model
-
-Projects live in:
-
-```txt
-src/content/projects/
-```
-
-Each project is an MDX file with frontmatter validated by `src/content.config.ts`.
-
-## Media
-
-Optimized media lives in:
-
-```txt
-public/assets/projects/
-```
-
-See `ASSET_MIGRATION.md` for the WordPress media migration and optimization notes.
+Check / and /es/ at mobile and desktop widths. Verify language switching on a project, filters on the work page, CV links, native video playback, keyboard navigation and the contact links. The verification script checks the built HTML, media and local links without making network requests.

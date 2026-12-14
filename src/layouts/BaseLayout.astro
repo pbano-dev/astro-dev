@@ -1,46 +1,197 @@
 ---
+import "@fontsource-variable/inter";
+import "@fontsource-variable/space-grotesk";
 import "../styles/global.css";
-import Header from "../components/Header.astro";
-import { profile } from "../data/profile";
-const { title = `${profile.displayName} | Software Engineer`, description = profile.intro } = Astro.props;
+import Icon from "../components/Icon.astro";
+import { profile, url, translate, type Locale } from "../data/profile";
+interface Props {
+  lang: Locale;
+  path: string;
+  title: string;
+  description: string;
+  image?: string;
+}
+const {
+  lang,
+  path,
+  title,
+  description,
+  image = "/assets/projects/human-fall-flat-2/hff2_lvl_2.webp",
+} = Astro.props;
+const t = translate(lang);
+const home = url(lang),
+  alt = lang === "en" ? "es" : "en",
+  canonical = new URL(url(lang, path), Astro.site);
+const contact = "mailto:" + profile.email;
+const nav = [
+  ["projects", t("Work", "Proyectos")],
+  ["engineering-notes", t("AI & process", "IA y proceso")],
+  ["about", t("About", "Perfil")],
+];
 ---
+
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
-    <meta name="description" content={description} />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#0a0c0f" />
+    {path === "404" ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <>
+        <link rel="canonical" href={canonical} />
+        {(["en", "es", "x-default"] as const).map((l) => (
+          <link
+            rel="alternate"
+            hreflang={l}
+            href={new URL(url(l === "es" ? "es" : "en", path), Astro.site)}
+          />
+        ))}
+      </>
+    )}
+    <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>{title}</title>
-    <script is:inline>
-      (() => {
-        const stored = localStorage.getItem("theme");
-        document.documentElement.dataset.theme = stored === "light" ? "light" : "dark";
-        const lang = localStorage.getItem("language");
-        document.documentElement.lang = lang === "es" ? "es" : "en";
-      })();
-    </script>
-    <script src="/i18n.js" defer></script>
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Person",
+        name: profile.name,
+        url: Astro.site?.href,
+        jobTitle: "Game Engineer",
+        sameAs: [profile.linkedin, profile.github],
+        knowsAbout: ["Gameplay programming", "Unity", "C#", "C++", "Godot", "Game development tools"],
+      })}
+    />
   </head>
-  <body class="min-h-screen antialiased">
-    <Header />
-    <main><slot /></main>
-    <footer class="mx-auto mt-20 max-w-7xl px-5 pb-10 sm:px-8">
-      <div class="panel rounded-[2rem] p-6 sm:p-8">
-        <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+  <body id="top">
+    <a class="skip" href="#main">
+      {t("Skip to content", "Saltar al contenido")}
+    </a>
+    <header>
+      <div class="wrap head">
+        <a class="brand" href={home}>
+          <img src="/favicon.svg" alt="" width="34" height="34" />
+          {profile.name}
+        </a>
+        <nav id="navigation" aria-label={t("Main navigation", "Navegación principal")}>
+          {nav.map(([page, label]) => (
+            <a href={url(lang, page)} aria-current={path.split("/")[0] === page ? "page" : undefined}>
+              {label}
+            </a>
+          ))}
+          <a class="mobileCV" href={profile.cv}>
+            {t("Download CV", "Descargar CV")} <Icon name="download" />
+          </a>
+        </nav>
+        <div class="tools">
+          <a
+            class="lang"
+            href={path === "404" ? url(alt) : url(alt, path)}
+            hreflang={alt}
+            aria-label={t("Ver en español", "View in English")}
+          >
+            <b>EN</b>
+            <span>/</span>
+            <b>ES</b>
+          </a>
+          <a class="contact" href={url(lang, "contact")}>
+            {t("Contact", "Contacto")} <Icon name="upRight" size={16} />
+          </a>
+          <button id="menu" aria-label={t("Menu", "Menú")} aria-controls="navigation" aria-expanded="false">
+            <Icon name="menu" size={22} />
+            <Icon name="close" size={22} />
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer>
+      <div class="wrap">
+        {path !== "contact" && (
+          <div class="footerLead">
+            <div>
+              <div class="eyebrow">{t("Contact", "Contacto")}</div>
+              <h2>
+                {t("Let’s talk", "Hablemos")}<em>.</em>
+              </h2>
+            </div>
+            <div>
+              <a class="email" href={contact}>
+                {profile.email} <Icon name="upRight" />
+              </a>
+              <p>
+                {t(
+                  "Based in Spain · Remote only · EU work authorization",
+                  "España · Solo en remoto · Permiso de trabajo en la UE",
+                )}
+              </p>
+            </div>
+          </div>
+        )}
+        <div class="footline">
+          <span>
+            © {new Date().getFullYear()} {profile.name}
+          </span>
           <div>
-            <p class="font-black text-slate-950">{profile.displayName}</p>
-            <p class="mt-1 text-sm text-slate-600">{profile.headline}</p>
+            <a href={profile.linkedin}>LinkedIn</a>
+            <a href={profile.github}>GitHub</a>
+            <a href={profile.studio}>
+              Paleblood Studio <Icon name="upRight" size={14} />
+            </a>
+            <a href={profile.cv}>
+              CV <Icon name="download" size={14} />
+            </a>
           </div>
-          <div class="flex flex-wrap gap-3 text-sm font-semibold text-slate-700">
-            {profile.links.map((link) => <a class="rounded-full border border-slate-900/10 bg-white/45 px-4 py-2 hover:border-teal-700/40" href={link.href}>{link.label}</a>)}
-          </div>
+          <a class="toTop" href="#top" aria-label={t("Back to top", "Volver arriba")}>
+            <Icon name="up" />
+          </a>
         </div>
       </div>
     </footer>
+    <dialog id="viewer" aria-label={t("Video player", "Reproductor de vídeo")}>
+      <form method="dialog">
+        <button aria-label={t("Close", "Cerrar")}>
+          <Icon name="close" size={22} />
+        </button>
+      </form>
+    </dialog>
+    <script>
+      import "../components/players";
+    </script>
+    <noscript>
+      <style>
+        #menu,
+        .filters {
+          display: none !important;
+        }
+        #navigation {
+          display: flex;
+          position: static;
+          flex-wrap: wrap;
+          width: 100%;
+          order: 4;
+          flex-direction: row;
+        }
+        .head {
+          height: auto;
+          flex-wrap: wrap;
+          padding-block: 12px;
+        }
+        .playerbar .controls {
+          display: none;
+        }
+      </style>
+    </noscript>
   </body>
 </html>
