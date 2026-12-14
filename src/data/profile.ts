@@ -2,6 +2,7 @@ export type Locale = "en" | "es";
 export const profile = {
   name: "Pablo Bañó Benito",
   email: "pablo.bano.benito@gmail.com",
+  studioEmail: "pablo@paleblood.dev",
   cv: "/assets/cv/Pablo_Bano_Benito_CV.pdf",
   studio: "https://paleblood.dev/",
   github: "https://github.com/pbano-dev",

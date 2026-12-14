@@ -657,6 +657,9 @@ footer {
 .email svg {
   color: var(--acid);
 }
+.footerLead .studioLabel {
+  margin-top: 24px;
+}
 .footerLead p {
   margin-top: 8px;
   font-size: 0.91rem;

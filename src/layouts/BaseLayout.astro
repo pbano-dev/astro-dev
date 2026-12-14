@@ -127,6 +127,7 @@ const nav = [
               </h2>
             </div>
             <div>
+              <div class="eyebrow">{t("Job opportunities", "Oportunidades laborales")}</div>
               <a class="email" href={contact}>
                 {profile.email} <Icon name="upRight" />
               </a>
@@ -136,6 +137,10 @@ const nav = [
                   "España · Solo en remoto · Permiso de trabajo en la UE",
                 )}
               </p>
+              <div class="eyebrow studioLabel">Paleblood Studio</div>
+              <a class="email" href={"mailto:" + profile.studioEmail}>
+                {profile.studioEmail} <Icon name="upRight" />
+              </a>
             </div>
           </div>
         )}
